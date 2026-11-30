@@ -55,6 +55,12 @@ economy; cliches banned: knocked glass, 3am feeding, cardboard box):
    list, and "checkout refused" is weaker than "never checking out".
 
 Winner: candidate 6.
+
+Revision note (coordinator, after the builder's first draft): the
+draft validated the line but never checked for stray leading or
+trailing whitespace, so a copy-paste slip could have shipped a padded
+line; validate() now rejects that too. The winning line itself is
+unchanged: the revision only hardens the gate around it.
 """
 
 import os
@@ -75,6 +81,8 @@ def validate(line: str) -> None:
         raise ValueError(f"entry must be 1-159 characters, got {len(line)}")
     if not line.strip():
         raise ValueError("entry must not be only whitespace")
+    if line != line.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
 
 
 def main() -> None:
